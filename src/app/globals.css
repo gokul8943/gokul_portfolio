@@ -1,26 +1,567 @@
 @import "tailwindcss";
+@import "@fontsource/jetbrains-mono/index.css";
+@import "@fontsource/dm-sans/index.css";
+@import "@fontsource/syne/index.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* ============================================================
+     COLOR PALETTE (matching reference design)
+     ============================================================ */
+  /* Primary Brand */
+  --color-primary-50: #eef8ff;
+  --color-primary-100: #d6efff;
+  --color-primary-200: #addfff;
+  --color-primary-300: #7cc4ff;
+  --color-primary-400: #4a9eff;
+  --color-primary-500: #1878f0;
+  --color-primary-600: #0058d4;
+  --color-primary-700: #0043a6;
+  --color-primary-800: #003582;
+  --color-primary-900: #002d6b;
+  --color-primary-950: #00173d;
+
+  /* Surface Colors - Light */
+  --color-surface: #ffffff;
+  --color-on-surface: #0f172a;
+  --color-on-surface-muted: #475569;
+  --color-surface-secondary: #f8fafc;
+  --color-surface-highlight: #f1f5f9;
+  --color-border: #e2e8f0;
+  --color-border-strong: #cbd5e1;
+
+  /* Surface Colors - Dark (will be overridden in .dark) */
+  --color-accent: #1878f0;
+  --color-accent-hover: #0058d4;
+  --color-success: #059669;
+  --color-warning: #d97706;
+  --color-error: #dc2626;
+
+  /* Chart Colors */
+  --color-chart-1: #1878f0;
+  --color-chart-2: #059669;
+  --color-chart-3: #d97706;
+  --color-chart-4: #dc2626;
+  --color-chart-5: #7c3aed;
+  --color-chart-6: #0891b2;
+
+  /* ============================================================
+     TYPOGRAPHY
+     ============================================================ */
+  --font-display: "Syne", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Fluid Typography Scale - Display */
+  --text-display-xl: clamp(3rem, 5vw + 1rem, 5rem);
+  --text-display-lg: clamp(2.5rem, 4vw + 1rem, 4rem);
+  --text-display-md: clamp(2rem, 3vw + 1rem, 3rem);
+  --text-display-sm: clamp(1.75rem, 2.5vw + 1rem, 2.5rem);
+  --text-display-xs: clamp(1.5rem, 2vw + 1rem, 2rem);
+
+  /* Fluid Typography Scale - Heading */
+  --text-heading-xl: clamp(1.75rem, 2vw + 1rem, 2.5rem);
+  --text-heading-lg: clamp(1.5rem, 1.5vw + 1rem, 2rem);
+  --text-heading-md: clamp(1.25rem, 1vw + 1rem, 1.5rem);
+  --text-heading-sm: clamp(1.125rem, 0.75vw + 1rem, 1.25rem);
+  --text-heading-xs: clamp(1rem, 0.5vw + 1rem, 1.125rem);
+
+  /* Fluid Typography Scale - Body */
+  --text-body-xl: clamp(1.125rem, 0.5vw + 1rem, 1.25rem);
+  --text-body-lg: clamp(1rem, 0.25vw + 1rem, 1.125rem);
+  --text-body-md: 1rem;
+  --text-body-sm: 0.875rem;
+  --text-body-xs: 0.8125rem;
+
+  /* Fluid Typography Scale - Label */
+  --text-label-lg: 0.875rem;
+  --text-label-md: 0.8125rem;
+  --text-label-sm: 0.75rem;
+
+  /* Caption */
+  --text-caption: 0.6875rem;
+
+  /* Font Weights */
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  /* Line Heights */
+  --leading-tight: 1.1;
+  --leading-snug: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+  --leading-loose: 2;
+
+  /* Letter Spacing */
+  --tracking-tighter: -0.05em;
+  --tracking-tight: -0.025em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.025em;
+  --tracking-wider: 0.05em;
+  --tracking-widest: 0.1em;
+
+  /* ============================================================
+     SPACING SCALE
+     ============================================================ */
+  --space-0: 0;
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-7: 1.75rem;   /* 28px */
+  --space-8: 2rem;      /* 32px */
+  --space-9: 2.25rem;   /* 36px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-14: 3.5rem;   /* 56px */
+  --space-16: 4rem;     /* 64px */
+  --space-20: 5rem;     /* 80px */
+  --space-24: 6rem;     /* 96px */
+  --space-28: 7rem;     /* 112px */
+  --space-32: 8rem;     /* 128px */
+  --space-36: 9rem;     /* 144px */
+  --space-40: 10rem;    /* 160px */
+  --space-44: 11rem;    /* 176px */
+  --space-48: 12rem;    /* 192px */
+
+  /* Gutter Scale */
+  --gutter-sm: 1rem;      /* 16px */
+  --gutter-md: 1.5rem;    /* 24px */
+  --gutter-lg: 2rem;      /* 32px */
+  --gutter-xl: 3rem;      /* 48px */
+
+  /* Section Scale */
+  --section-sm: 3rem;     /* 48px */
+  --section-md: 5rem;     /* 80px */
+  --section-lg: 7rem;     /* 112px */
+  --section-xl: 9rem;     /* 144px */
+  --section-2xl: 12rem;   /* 192px */
+
+  /* Container Scale */
+  --container-sm: 40rem;   /* 640px */
+  --container-md: 48rem;   /* 768px */
+  --container-lg: 64rem;   /* 1024px */
+  --container-xl: 80rem;   /* 1280px */
+  --container-2xl: 96rem;  /* 1536px */
+
+  /* ============================================================
+     BORDER RADIUS
+     ============================================================ */
+  --radius-none: 0;
+  --radius-xs: 0.125rem;   /* 2px */
+  --radius-sm: 0.25rem;    /* 4px */
+  --radius-md: 0.375rem;   /* 6px */
+  --radius-lg: 0.5rem;     /* 8px */
+  --radius-xl: 0.75rem;    /* 12px */
+  --radius-2xl: 1rem;      /* 16px */
+  --radius-3xl: 1.5rem;    /* 24px */
+  --radius-4xl: 2rem;      /* 32px */
+  --radius-full: 9999px;
+
+  /* ============================================================
+     SHADOWS (Elevation Scale)
+     ============================================================ */
+  --shadow-elevation-1: 0 1px 2px 0 rgb(0 0 0 / 0.03), 0 1px 3px 1px rgb(0 0 0 / 0.03);
+  --shadow-elevation-2: 0 2px 4px -1px rgb(0 0 0 / 0.04), 0 4px 6px -1px rgb(0 0 0 / 0.04);
+  --shadow-elevation-3: 0 4px 8px -2px rgb(0 0 0 / 0.05), 0 8px 16px -2px rgb(0 0 0 / 0.05);
+  --shadow-elevation-4: 0 8px 16px -4px rgb(0 0 0 / 0.06), 0 16px 24px -4px rgb(0 0 0 / 0.06);
+  --shadow-elevation-5: 0 12px 24px -6px rgb(0 0 0 / 0.08), 0 24px 32px -6px rgb(0 0 0 / 0.08);
+  --shadow-focus: 0 0 0 3px rgb(24 120 240 / 0.4);
+  --shadow-focus-error: 0 0 0 3px rgb(220 38 38 / 0.4);
+  --shadow-focus-success: 0 0 0 3px rgb(5 150 105 / 0.4);
+
+  /* ============================================================
+     TRANSITIONS
+     ============================================================ */
+  --transition-fast: 100ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slower: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ============================================================
+     Z-INDEX
+     ============================================================ */
+  --z-hide: -1;
+  --z-base: 0;
+  --z-dropdown: 1000;
+  --z-sticky: 1100;
+  --z-modal: 1200;
+  --z-popover: 1300;
+  --z-tooltip: 1400;
+  --z-toast: 1500;
+
+  /* ============================================================
+     BREAKPOINTS
+     ============================================================ */
+  --breakpoint-sm: 40rem;   /* 640px */
+  --breakpoint-md: 48rem;   /* 768px */
+  --breakpoint-lg: 64rem;   /* 1024px */
+  --breakpoint-xl: 80rem;   /* 1280px */
+  --breakpoint-2xl: 96rem;  /* 1536px */
+
+  /* ============================================================
+     CONTAINER
+     ============================================================ */
+  --container-max: 80rem;
+  --container-padding-sm: 1rem;
+  --container-padding-md: 1.5rem;
+  --container-padding-lg: 2rem;
+  --container-padding-xl: 3rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #ffffff;
+    --foreground: #0f172a;
+    --font-sans: var(--font-body);
+    --font-heading: var(--font-display);
+  }
+
+  .dark {
+    --background: #020617;
+    --foreground: #f8fafc;
+    
+    /* Dark mode surface colors */
+    --color-surface: #0f172a;
+    --color-on-surface: #f8fafc;
+    --color-on-surface-muted: #94a3b8;
+    --color-surface-secondary: #1e293b;
+    --color-surface-highlight: #334155;
+    --color-border: #334155;
+    --color-border-strong: #475569;
+    
+    /* Dark mode accents */
+    --color-accent: #4a9eff;
+    --color-accent-hover: #7cc4ff;
+    --color-success: #34d399;
+    --color-warning: #fbbf24;
+    --color-error: #f87171;
+  }
+
+  * {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    font-size: 16px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: var(--text-body-md);
+    line-height: var(--leading-relaxed);
+    font-weight: var(--font-weight-normal);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Focus styles for accessibility */
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus);
+    border-radius: var(--radius-sm);
+  }
+
+  :focus-visible:not(:focus-visible) {
+    outline: none;
+  }
+
+  /* Selection styles */
+  ::selection {
+    background-color: var(--color-primary-200);
+    color: var(--color-primary-900);
+  }
+
+  .dark ::selection {
+    background-color: var(--color-primary-800);
+    color: var(--color-primary-100);
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-surface-secondary);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: var(--radius-full);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-border-strong);
+  }
+
+  /* High contrast mode support */
+  @media (prefers-contrast: high) {
+    :root {
+      --color-primary-500: #0043a6;
+      --color-primary-600: #003582;
+    }
+    .dark {
+      --color-primary-500: #7cc4ff;
+      --color-primary-600: #addfff;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* Container utility */
+  .container {
+    width: 100%;
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding-left: var(--container-padding-md);
+    padding-right: var(--container-padding-md);
+  }
+
+  @media (min-width: 48rem) {
+    .container {
+      padding-left: var(--container-padding-lg);
+      padding-right: var(--container-padding-lg);
+    }
+  }
+
+  @media (min-width: 80rem) {
+    .container {
+      padding-left: var(--container-padding-xl);
+      padding-right: var(--container-padding-xl);
+    }
+  }
+
+  /* Visually hidden */
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Skip link */
+  .skip-link {
+    position: absolute;
+    top: -100%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: var(--space-3) var(--space-5);
+    background: var(--color-primary-600);
+    color: white;
+    border-radius: var(--radius-lg);
+    font-weight: var(--font-weight-medium);
+    font-size: var(--text-body-sm);
+    z-index: 10000;
+    transition: top var(--transition-fast);
+  }
+
+  .skip-link:focus {
+    top: var(--space-4);
+  }
+
+  /* Glass morphism */
+  .glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+
+  .dark .glass {
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Gradient border */
+  .gradient-border {
+    position: relative;
+    background: var(--color-surface);
+    border-radius: var(--radius-xl);
+  }
+
+  .gradient-border::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: var(--radius-xl);
+    background: linear-gradient(135deg, var(--color-primary-500), var(--color-success));
+    z-index: -1;
+    opacity: 0;
+    transition: opacity var(--transition-base);
+  }
+
+  .gradient-border:hover::before {
+    opacity: 1;
+  }
+
+  /* Text gradient utility */
+  .text-gradient {
+    background: linear-gradient(135deg, var(--color-primary-500), var(--color-success));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Animations */
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(2rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slide-down {
+    from {
+      opacity: 0;
+      transform: translateY(-1rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes pulse-slow {
+    0%, 100% {
+      opacity: 0.5;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.8;
+      transform: scale(1.05);
+    }
+  }
+
+  @keyframes bounce-slow {
+    0%, 20%, 50%, 80%, 100% {
+      transform: translateY(0) translateX(-50%);
+    }
+    40% {
+      transform: translateY(-10px) translateX(-50%);
+    }
+    60% {
+      transform: translateY(-5px) translateX(-50%);
+    }
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.7s var(--transition-base) forwards;
+  }
+
+  .animate-slide-down {
+    animation: slide-down 0.3s var(--transition-base) forwards;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse-slow 3s ease-in-out infinite;
+  }
+
+  .animate-bounce-slow {
+    animation: bounce-slow 2s ease-in-out infinite;
+  }
+
+  .animate-spin {
+    animation: spin 1s linear infinite;
+  }
+
+  /* Staggered animations */
+  .stagger-1 { animation-delay: 100ms; }
+  .stagger-2 { animation-delay: 200ms; }
+  .stagger-3 { animation-delay: 300ms; }
+  .stagger-4 { animation-delay: 400ms; }
+  .stagger-5 { animation-delay: 500ms; }
+  .stagger-6 { animation-delay: 600ms; }
+  .stagger-7 { animation-delay: 700ms; }
+  .stagger-8 { animation-delay: 800ms; }
+
+  /* Line clamp utilities */
+  .line-clamp-1 { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+  .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .line-clamp-4 { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+
+  /* Print styles */
+  @media print {
+    .no-print { display: none !important; }
+    body { font-size: 12pt; line-height: 1.5; }
+    a { text-decoration: none; color: inherit; }
+  }
+}
+
+@layer utilities {
+  /* Container query support */
+  @container (min-width: 400px) {
+    .container\:md\:grid-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @container (min-width: 600px) {
+    .container\:lg\:grid-cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* Text balance */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Aspect ratios */
+  .aspect-video {
+    aspect-ratio: 16 / 9;
+  }
+
+  .aspect-square {
+    aspect-ratio: 1 / 1;
+  }
+
+  .aspect-portrait {
+    aspect-ratio: 3 / 4;
+  }
 }

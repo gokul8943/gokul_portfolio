@@ -1,0 +1,15 @@
+# Robots.txt for Gokul M R Portfolio
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://gokulmr.dev/sitemap.xml
+
+# Disallow private/admin areas
+Disallow: /api/
+Disallow: /_next/
+Disallow: /private/
+Disallow: /*.json$
+
+# Crawl-delay for polite crawling
+Crawl-delay: 10
